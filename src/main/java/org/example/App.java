@@ -8,6 +8,7 @@ import com.google.genai.types.Content;
 import com.google.genai.types.Part;
 import io.reactivex.rxjava3.core.Flowable;
 import org.example.dad_joke_agent.DadJokeAgent;
+import org.example.email_agent.EmailAgent;
 
 import java.util.Scanner;
 
@@ -21,7 +22,7 @@ public class App {
     public static void main(String[] args) {
         System.out.println("API Key Present: " + (System.getenv("OPENROUTER_API_KEY") != null));
         RunConfig runConfig = RunConfig.builder().build();
-        InMemoryRunner runner = new InMemoryRunner(DadJokeAgent.ROOT_AGENT);
+        InMemoryRunner runner = new InMemoryRunner(EmailAgent.ROOT_AGENT);
 
         Session session = runner
                 .sessionService()
